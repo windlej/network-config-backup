@@ -1,0 +1,30 @@
+# devices.yaml
+
+# Directory where all backups will be stored
+backup_root_dir: ./network_backups
+
+# The list of devices to connect to
+devices:
+  - hostname: RouterA
+    ip: 192.168.1.10
+    port: 22
+    username: admin
+    # Use ENV_VAR reference for security
+    password: ${ADMIN_PASS} 
+    # Optional: Use key_filename for key-based auth
+    # key_filename: ~/.ssh/routera_key
+    command: "show running-config"
+
+  - hostname: SwitchB
+    ip: 192.168.1.11
+    port: 22
+    username: network_user
+    password: ${NET_PASS}
+    command: "show running-config"
+    
+  - hostname: RouterC_Test_Fail
+    ip: 10.0.0.5 
+    port: 22
+    username: baduser
+    password: wrong
+    command: "show running-config"
